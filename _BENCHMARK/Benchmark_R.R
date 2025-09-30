@@ -134,7 +134,7 @@ base = fread("_BENCHMARK/DATA/base_10M.csv")
 
 for(g in 1:3){
     cat("g =", g)
-    for(r in 1:10){
+    for(r in all_rep){
         cat("|")
         # fixest
         pt = proc.time()
@@ -171,7 +171,7 @@ for(i in 1:4){
     for(g in 1:3){
         cat("g =", g)
 
-        for(r in 1:10){
+        for(r in all_rep){
 
             fml = switch(g, "1"=y ~ x1+x2|id_indiv,
                              "2"=y ~ x1+x2|id_indiv+id_firm,
