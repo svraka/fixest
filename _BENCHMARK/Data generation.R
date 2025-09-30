@@ -102,26 +102,6 @@ fwrite(base, "DATA/base_10M.csv")
 
 
 
-#
-# Exportation to stata
-#
-
-load( "DATA/base_all_simulations.Rdata")
-
-# install.packages("haven")
-library(haven)
-
-# base_all: 4 sizes, 2 groups, 10 replications
-
-for(size in 1:4){
-    for(replication in 1:10){
-        cat(".")
-        stata_name = paste0("_STATA/base_s", size, "_r", replication, ".dta")
-        write_dta(as.data.frame(base_all[size, replication]), stata_name)
-    }
-}
-
-
 ####
 #### Difficult Data ####
 ####
@@ -149,11 +129,6 @@ for(pow in 4:7){
     df = data.frame(id_indiv = id_indiv, id_firm = id_firm, id_year = id_year, x1 = x1, x2 = x2, y = y)
 
     base_all_diff[[length(base_all_diff) + 1]] = df
-
-    if(pow < 7){
-        stata_name = paste0("_STATA/base_diff_e", pow, ".dta")
-        haven::write_dta(df, stata_name)
-    }
 
 }
 
