@@ -24,10 +24,6 @@ load("_BENCHMARK/DATA/base_all_simulations.Rdata")
 # install.packages(c("fixest", "lfe", "glmmML", "alpaca", "plm"))
 
 library(MASS)
-library(lfe)
-library(glmmML)
-library(alpaca)
-library(plm)
 library(fixest)
 
 # custom functions for time monitoring
@@ -73,16 +69,6 @@ for(fam in all_families){
                                         data.frame(family=fam, method="fenegbin", n_obs=n_obs, G=g, rep=r,
                                                    time=getime(pt)))
 
-                    # glm.nb
-                    if(i <= 2){
-                        pt = proc.time()
-                        fml_glmnb = switch(g, "1"=y~X1+factor(dum_1), "2"=y~X1+factor(dum_1)+factor(dum_2), "3"=y~X1+factor(dum_1)+factor(dum_2)+factor(dum_3))
-                        res_glmnb = try(glm.nb(fml_glmnb, base), silent = TRUE)
-
-                        results_all = rbind(results_all,
-                                            data.frame(family=fam, method="glmnb", n_obs=n_obs, G=g, rep=r,
-                                                       time=getime_errcheck(pt, res_glmnb)))
-                    }
                 }
 
                 #
@@ -97,24 +83,6 @@ for(fam in all_families){
                     results_all = rbind(results_all,
                                         data.frame(family=fam, method="feols", n_obs=n_obs, G=g, rep=r,
                                                    time=getime(pt)))
-
-                    # lfe
-                    pt = proc.time()
-                    fml_lfe = switch(g, "1"=ln_y~X1|dum_1, "2"=ln_y~X1|dum_1+dum_2, "3"=ln_y~X1|dum_1+dum_2+dum_3)
-                    res_lfe = try(felm(fml_lfe, base), silent = TRUE)
-
-                    results_all = rbind(results_all,
-                                        data.frame(family=fam, method="lfe", n_obs=n_obs, G=g, rep=r,
-                                                   time=getime_errcheck(pt, res_lfe)))
-
-                    # plm => Too slow, dropped
-                    if(FALSE && g == 1){
-                        pt = proc.time()
-                        res_plm = try(plm(ln_y~X1, base, index = "dum_1", model = "within"), silent = TRUE)
-                        results_all = rbind(results_all,
-                                            data.frame(family=fam, method="plm", n_obs=n_obs, G=g, rep=r,
-                                                       time=getime_errcheck(pt, res_plm)))
-                    }
 
                 }
 
@@ -131,24 +99,6 @@ for(fam in all_families){
                                         data.frame(family=fam, method="feglm (fixest)", n_obs=n_obs, G=g, rep=r,
                                                    time=getime(pt)))
 
-                    # glmmboot
-                    if(g == 1){
-                        pt = proc.time()
-                        res_glmmML = try(glmmboot(sign(y)~X1, base, family=binomial, cluster = base$dum_1), silent = FALSE)
-
-                        results_all = rbind(results_all,
-                                            data.frame(family=fam, method="glmmboot", n_obs=n_obs, G=g, rep=r,
-                                                       time=getime_errcheck(pt, res_glmmML)))
-                    }
-
-                    # alpaca
-                    base$sy = sign(base$y) # alpaca does not support LHS formulas!!!
-                    pt = proc.time()
-                    fml_alpaca = switch(g, "1"=sy~X1|dum_1, "2"=sy~X1|dum_1+dum_2, "3"=sy~X1|dum_1+dum_2+dum_3)
-                    res_alpaca = try(alpaca::feglm(fml_alpaca, base), silent = TRUE)
-                    results_all = rbind(results_all,
-                                        data.frame(family=fam, method="feglm (alpaca)", n_obs=n_obs, G=g, rep=r,
-                                                   time=getime_errcheck(pt, res_alpaca)))
                 }
 
                 #
@@ -163,24 +113,6 @@ for(fam in all_families){
                     results_all = rbind(results_all,
                                         data.frame(family=fam, method="fepois", n_obs=n_obs, G=g, rep=r,
                                                    time=getime(pt)))
-
-                    # glmmboot
-                    if(g == 1){
-                        pt = proc.time()
-                        res_glmmML = try(glmmboot(y~X1, base, family=poisson, cluster = base$dum_1), silent = FALSE)
-
-                        results_all = rbind(results_all,
-                                            data.frame(family=fam, method="glmmboot", n_obs=n_obs, G=g, rep=r,
-                                                       time=getime_errcheck(pt, res_glmmML)))
-                    }
-
-                    # alpaca
-                    pt = proc.time()
-                    fml_alpaca = switch(g, "1"=y~X1|dum_1, "2"=y~X1|dum_1+dum_2, "3"=y~X1|dum_1+dum_2+dum_3)
-                    res_alpaca = try(alpaca::feglm(fml_alpaca, base, family = poisson()), silent = TRUE)
-                    results_all = rbind(results_all,
-                                        data.frame(family=fam, method="feglm (alpaca)", n_obs=n_obs, G=g, rep=r,
-                                                   time=getime_errcheck(pt, res_alpaca)))
 
                 }
 
@@ -211,14 +143,6 @@ for(g in 1:3){
                             data.frame(family="gaussian", method="feols", n_obs=1e7, G=g, rep=r,
                                        time=getime(pt)))
         cat(".")
-        # lfe
-        pt = proc.time()
-        fml_lfe = switch(g, "1"=ln_y ~ X1|dum_1, "2"=ln_y~X1|dum_1+dum_2, "3"=ln_y~X1|dum_1+dum_2+dum_3)
-        res_lfe = felm(fml_lfe, base)
-
-        results_all = rbind(results_all,
-                            data.frame(family="gaussian", method="lfe", n_obs=1e7, G=g, rep=r,
-                                       time=getime_errcheck(pt, res_lfe)))
     }
     cat("\n")
 }
@@ -234,7 +158,6 @@ data.table::fwrite(results_all, file = "_BENCHMARK/DATA/results_bench_R.txt")
 # We benchmark only in OLS, otherwise, too long
 
 library(fixest)
-library(lfe)
 
 load("_BENCHMARK/DATA/base_all_diff.Rdata")
 
@@ -262,17 +185,6 @@ for(i in 1:4){
                                 data.frame(family="gaussian", method="feols", n_obs=10**(3+i), G=g, rep=r,
                                            time=getime(pt)))
             cat(".")
-
-            # lfe
-            if(i < 4){
-                pt = proc.time()
-
-                res_lfe = felm(fml, base)
-
-                results_all_diff = rbind(results_all_diff,
-                                         data.frame(family="gaussian", method="lfe", n_obs=10**(3+i), G=g, rep=r,
-                                                    time=getime_errcheck(pt, res_lfe)))
-            }
 
         }
         cat("\n")
