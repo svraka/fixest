@@ -18,7 +18,7 @@ library(data.table)
 # - logit
 
 # The simulated data sets (see script "Data generation.R" for details on the generation process)
-load("BENCHMARK/DATA/base_all_simulations.Rdata")
+load("_BENCHMARK/DATA/base_all_simulations.Rdata")
 
 # Loading the packages
 # install.packages(c("fixest", "lfe", "glmmML", "alpaca", "plm"))
@@ -198,7 +198,7 @@ results_all = results_all[-1, ]
 #
 
 library(data.table)
-base = fread("BENCHMARK/DATA/base_10M.csv")
+base = fread("_BENCHMARK/DATA/base_10M.csv")
 
 for(g in 1:3){
     cat("g =", g)
@@ -224,7 +224,7 @@ for(g in 1:3){
 }
 
 
-data.table::fwrite(results_all, file = "BENCHMARK/DATA/results_bench_R.txt")
+data.table::fwrite(results_all, file = "_BENCHMARK/DATA/results_bench_R.txt")
 
 
 ####
@@ -236,7 +236,7 @@ data.table::fwrite(results_all, file = "BENCHMARK/DATA/results_bench_R.txt")
 library(fixest)
 library(lfe)
 
-load("BENCHMARK/DATA/base_all_diff.Rdata")
+load("_BENCHMARK/DATA/base_all_diff.Rdata")
 
 results_all_diff = data.frame(family = NA, method = NA, n_obs = NA, G = NA, rep = NA, time = NA)
 
@@ -281,6 +281,6 @@ for(i in 1:4){
 
 results_all_diff = results_all_diff[-1, ]
 
-data.table::fwrite(results_all_diff, file = "BENCHMARK/DATA/results_diff_bench_R.txt")
+data.table::fwrite(results_all_diff, file = "_BENCHMARK/DATA/results_diff_bench_R.txt")
 
 

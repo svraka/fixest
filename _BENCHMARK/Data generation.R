@@ -64,7 +64,7 @@ for(i in 1:length(all_n)){
     cat("\n")
 }
 
-save(base_all, file = "DATA/base_all_simulations.Rdata")
+save(base_all, file = "_BENCHMARK/DATA/base_all_simulations.Rdata")
 
 #
 # Data with 10M observation for OLS (just one to save size)
@@ -98,7 +98,7 @@ for(m in 1:3){
     base[[paste0("dum_", m)]] = dum_all[[m]]
 }
 
-fwrite(base, "DATA/base_10M.csv")
+fwrite(base, "_BENCHMARK/DATA/base_10M.csv")
 
 
 
@@ -132,7 +132,7 @@ for(pow in 4:7){
 
 }
 
-save(base_all_diff, file = "DATA/base_all_diff.Rdata")
+save(base_all_diff, file = "_BENCHMARK/DATA/base_all_diff.Rdata")
 
 
 
