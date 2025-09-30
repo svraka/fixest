@@ -10,6 +10,7 @@
 ####
 
 library(MASS)
+library(data.table)
 
 # We simulate databases
 
