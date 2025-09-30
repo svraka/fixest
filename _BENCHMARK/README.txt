@@ -14,6 +14,14 @@ Replication code and data for the benchmarking of the package:
     - Benchmark.jl: Benchmarking code in Julia
     - Collecting results: compilation of R and Stata results
 
+Run:
+
+```
+Rscript "_BENCHMARK/Data generation.R"
+Rscript "_BENCHMARK/Benchmark_R.R"
+git clean -fdx _BENCHMARK && git restore _BENCHMARK
+```
+
 *************
 * DATA SETS *
 *************
